@@ -1,227 +1,76 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101d35">
-  <title>English Grammar in Use — Interactive</title>
-  <style>
-    :root{
-      --navy:#101d35;--navy2:#172944;--blue:#2860d8;--blue2:#e8efff;
-      --ink:#17213a;--muted:#65718a;--line:#dce3ef;--paper:#fff;
-      --green:#24a85a;--yellow:#ffd45c;--purple:#eeeaff;--bg:#edf1f7;
-      --shadow:0 12px 32px rgba(18,35,65,.12);
-    }
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    button{font:inherit;cursor:pointer}
-    .app{min-height:100vh;display:grid;grid-template-columns:224px minmax(0,1fr)}
-    aside{background:linear-gradient(180deg,var(--navy),#0b172b);color:white;padding:24px 14px;display:flex;flex-direction:column;gap:26px}
-    .brand{display:flex;gap:11px;align-items:center;padding:4px 5px 12px}
-    .brand-mark{font-size:31px;color:var(--yellow)}
-    .brand strong{display:block;font-size:17px;line-height:1.12}
-    .brand small{color:#b8c7df;font-style:italic}
-    nav{display:grid;gap:7px}
-    .nav-btn{border:0;background:transparent;color:#dbe5f4;text-align:left;padding:12px 13px;border-radius:13px;display:flex;gap:13px;align-items:center;font-weight:650}
-    .nav-btn span{width:22px;text-align:center;font-size:19px}
-    .nav-btn.active,.nav-btn:hover{background:linear-gradient(100deg,#3269df,#2452b7);color:white}
-    .side-bottom{margin-top:auto;display:grid;gap:12px}
-    .side-stat{border:1px solid #354967;background:#172a47;border-radius:15px;padding:13px;color:#dce7f7}
-    .side-stat b{display:block;color:white;font-size:19px;margin-top:3px}
-    main{padding:25px;min-width:0}
-    .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;color:#66728a}
-    .crumb{font-weight:700}.avatar{background:var(--blue);color:white;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-weight:800}
-    .layout{display:grid;grid-template-columns:minmax(285px,365px) minmax(0,1fr);gap:14px;align-items:start}
-    .panel{background:var(--paper);border:1px solid #e0e6f0;border-radius:19px;box-shadow:var(--shadow);overflow:hidden}
-    .unit-head{padding:18px;background:linear-gradient(130deg,#dceaff,#f8fbff 65%,#cce8e8);display:flex;gap:15px;align-items:center;min-height:145px}
-    .book{width:77px;height:103px;border-radius:7px;background:linear-gradient(150deg,#0f5796,#073b6d);color:white;display:flex;flex-direction:column;justify-content:center;padding:9px;font-size:11px;font-weight:900;box-shadow:4px 5px 0 #b4c7df}
-    .unit-head h1{font-size:25px;margin:3px 0 7px;line-height:1.05}
-    .unit-head p{margin:0;color:#52627b;font-weight:700}
-    .pill{display:inline-flex;align-items:center;background:#dff5e7;color:#176b3a;border-radius:99px;padding:5px 11px;font-weight:800;font-size:12px}
-    .left-content{padding:16px}
-    .section-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;font-size:18px}
-    .section-title small{color:var(--muted);font-weight:650}
-    .section-list{display:grid;gap:7px}
-    .section-btn{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);background:white;border-radius:13px;padding:10px;text-align:left;color:var(--ink);font-weight:750}
-    .section-btn.active{background:var(--blue2);border-color:#a9c0ff;color:#1747b2}
-    .letter{width:38px;height:36px;display:grid;place-items:center;border-radius:11px;background:#e3e9f4;color:#43516d;font-size:17px;font-weight:900;flex:none}
-    .section-btn.active .letter{background:var(--blue);color:white}
-    .section-btn .chev{margin-left:auto;color:#71809b}
-    .exercise-list{display:grid;gap:7px}
-    .exercise-btn{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;display:flex;align-items:center;gap:10px;text-align:left;color:var(--ink)}
-    .exercise-btn strong{background:#fff0c8;color:#916000;border-radius:10px;padding:7px 9px}
-    .exercise-btn small{display:block;color:var(--muted);margin-top:2px}
-    .right-panel{padding:20px}
-    .lesson-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-    .back{border:0;background:transparent;font-size:24px;color:#52617a}
-    .progress{height:9px;flex:1;max-width:390px;background:#e4e9f1;border-radius:20px;overflow:hidden}
-    .progress i{display:block;height:100%;width:20%;background:var(--green);border-radius:20px;transition:width .2s}
-    .unit-tag{background:#edf1ff;color:#244bb5;border-radius:99px;padding:8px 12px;font-weight:800;font-size:13px;white-space:nowrap}
-    .lesson-heading{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:clamp(20px,2.2vw,27px)}
-    .big-letter{width:48px;height:44px;border-radius:13px;background:var(--blue);color:white;display:grid;place-items:center;font-size:23px;box-shadow:0 4px 0 #1746ad}
-    .example-card{border:1px solid var(--line);border-radius:16px;padding:15px;display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:17px;align-items:center}
-    .illustration{min-height:145px;border-radius:13px;background:linear-gradient(145deg,#f5dfbd,#d9e9f8);display:grid;place-items:center;font-size:62px}
-    .example-card p{margin:5px 0;line-height:1.5}
-    .highlight{background:#fff0c7;border:1px solid #ffc83d;border-radius:8px;padding:7px 10px;font-weight:750}
-    .support{margin-top:14px;background:var(--purple);border:1px solid #e0d9ff;border-radius:15px;padding:14px}
-    .support h3{margin:0 0 7px;font-size:16px}
-    .support p{margin:0;line-height:1.5}
-    .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 9px}
-    .tab{flex:1;min-width:100px;border:0;border-radius:12px;padding:10px;background:#f0f2f7;color:#26344f;font-weight:750}
-    .tab.active{background:#e4ebff;color:#1647b6;box-shadow:inset 0 -3px #315fdb}
-    .info-box{background:#eaf2ff;border:1px solid #d7e5ff;border-radius:14px;padding:13px;line-height:1.5}
-    .info-box ul{margin:7px 0 0;padding-left:20px}
-    .exercise-card{margin-top:14px;border:1px solid #d7deea;border-radius:16px;padding:15px;box-shadow:0 4px 12px rgba(20,40,70,.06)}
-    .exercise-head{display:flex;align-items:center;gap:10px;font-weight:800;margin-bottom:12px}
-    .exercise-head span{background:#e8eaff;color:#354fc4;padding:7px 10px;border-radius:10px}
-    .wordbank{background:#fff0c9;border-radius:10px;padding:9px;text-align:center;font-weight:800;word-spacing:15px;margin:10px auto;max-width:470px}
-    .question{display:grid;grid-template-columns:25px 1fr;gap:7px;margin:9px 0;align-items:center}
-    .question input{border:1px solid #cbd5e4;border-radius:8px;padding:8px 10px;max-width:180px;width:100%;font:inherit}
-    .check-btn{display:block;margin:14px auto 0;border:0;border-radius:12px;background:var(--blue);color:white;padding:11px 22px;font-weight:800}
-    .feedback{margin-top:12px;padding:11px;border-radius:11px;display:none;font-weight:650}
-    .feedback.show{display:block}.feedback.good{background:#e0f6e8;color:#176b3a}.feedback.bad{background:#fff0dc;color:#875300}
-    .muted{color:var(--muted)}
-    .footer-note{font-size:12px;color:#77839a;margin-top:13px}
-    @media(max-width:980px){.app{grid-template-columns:72px minmax(0,1fr)}aside{padding:18px 8px}.brand{justify-content:center}.brand-copy,.nav-label,.side-stat{display:none}.nav-btn{justify-content:center;padding:12px 5px}.nav-btn span{font-size:21px}.layout{grid-template-columns:1fr}.left-content{padding:14px}.section-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:600px){main{padding:12px}.topbar{margin-bottom:10px}.right-panel{padding:14px}.example-card{grid-template-columns:1fr}.illustration{min-height:100px}.section-list{grid-template-columns:1fr}.lesson-heading{font-size:20px}.unit-head h1{font-size:22px}.unit-tag{font-size:11px}.progress{max-width:90px}}
-  </style>
-</head>
-<body>
-<div class="app">
-  <aside>
-    <div class="brand"><div class="brand-mark">▱</div><div class="brand-copy"><strong>English<br>Grammar in Use</strong><small>Interactive</small></div></div>
-    <nav aria-label="Main navigation">
-      <button class="nav-btn"><span>⌂</span><b class="nav-label">Home</b></button>
-      <button class="nav-btn active"><span>▣</span><b class="nav-label">Units</b></button>
-      <button class="nav-btn"><span>◎</span><b class="nav-label">Practice</b></button>
-      <button class="nav-btn"><span>♡</span><b class="nav-label">Review</b></button>
-      <button class="nav-btn"><span>▥</span><b class="nav-label">Progress</b></button>
-      <button class="nav-btn"><span>▤</span><b class="nav-label">Study Guide</b></button>
-      <button class="nav-btn"><span>▦</span><b class="nav-label">Resources</b></button>
-    </nav>
-    <div class="side-bottom">
-      <div class="side-stat">My progress<b id="progressText">0%</b><small>Prototype progress</small></div>
-      <div class="side-stat">🔥 Streak<b>Start today</b></div>
-      <button class="nav-btn"><span>⚙</span><b class="nav-label">Settings</b></button>
-    </div>
-  </aside>
-
-  <main>
-    <div class="topbar"><div class="crumb">⌂ &nbsp;›&nbsp; Units &nbsp;›&nbsp; <strong>Unit 2</strong></div><div>⌕ &nbsp; ♧ &nbsp; <span class="avatar">EN</span></div></div>
-    <div class="layout">
-      <section class="panel">
-        <div class="unit-head">
-          <div class="book">ENGLISH<br>GRAMMAR<br>IN USE<br><small>Raymond Murphy</small></div>
-          <div><span class="pill">UNIT 02</span><h1>Present simple</h1><p>I do</p></div>
-        </div>
-        <div class="left-content">
-          <h2 class="section-title">Unit structure <small>5 sections</small></h2>
-          <div class="section-list" id="sectionList"></div>
-          <hr style="border:0;border-top:1px solid var(--line);margin:17px 0">
-          <h2 class="section-title">Exercises <small>5 activities</small></h2>
-          <div class="exercise-list">
-            <button class="exercise-btn" data-ex="2.1"><strong>✎ 2.1</strong><span>Complete the sentences<small>Use a verb from the box</small></span>›</button>
-            <button class="exercise-btn" data-ex="2.2"><strong>✎ 2.2</strong><span>Put the verb in the correct form<small>Positive, negative and questions</small></span>›</button>
-            <button class="exercise-btn" data-ex="2.3"><strong>✎ 2.3</strong><span>Complete the sentences<small>Choose the correct verb form</small></span>›</button>
-            <button class="exercise-btn" data-ex="2.4"><strong>✎ 2.4</strong><span>Make questions<small>Build questions correctly</small></span>›</button>
-            <button class="exercise-btn" data-ex="2.5"><strong>✎ 2.5</strong><span>Complete the sentences<small>Use the expressions provided</small></span>›</button>
-          </div>
-          <p class="footer-note">This prototype uses original practice questions inspired by the unit's grammar objectives.</p>
-        </div>
-      </section>
-
-      <section class="panel right-panel">
-        <div class="lesson-top"><button class="back" aria-label="Previous section">‹</button><div class="progress"><i id="bar"></i></div><span class="unit-tag">Unit 2 · <span id="stepLabel">A (1/5)</span></span></div>
-        <h2 class="lesson-heading"><span class="big-letter" id="letter">A</span><span id="sectionTitle">Study this example situation</span></h2>
-        <div class="example-card">
-          <div class="illustration" aria-hidden="true">👩🏻‍💻</div>
-          <div>
-            <p id="englishText">Sarah is a student. She usually studies in the evenings.</p>
-            <p>She is not studying now. She's watching a film.</p>
-            <p class="highlight" id="focusText">She studies in the evenings.</p>
-            <p class="muted" id="englishExplanation">We use the present simple for things that happen regularly, especially habits and routines.</p>
-          </div>
-        </div>
-        <div class="support">
-          <h3>🇧🇷 Explicação em português (suporte)</h3>
-          <p id="portugueseText">Nesta seção, o autor apresenta a ideia principal do Present Simple: usamos esse tempo verbal para ações que acontecem regularmente, como hábitos, rotinas ou situações que se repetem.</p>
-        </div>
-        <div class="tabs" role="tablist">
-          <button class="tab active" data-tab="key">◎ Key points</button>
-          <button class="tab" data-tab="examples">▤ Examples</button>
-          <button class="tab" data-tab="notes">ⓘ Notes</button>
-          <button class="tab" data-tab="mistakes">⚠ Common mistakes</button>
-        </div>
-        <div class="info-box" id="tabContent">
-          <strong>Key points</strong>
-          <ul><li>Present simple = habits, routines and general facts.</li><li>Structure: subject + base verb (I work / you work) or subject + verb-s (he works).</li><li>Use do/does to form questions and negatives.</li></ul>
-        </div>
-        <div class="exercise-card" id="exerciseCard">
-          <div class="exercise-head"><span>Exercise 2.1</span> Complete the sentences. Use a verb from the box.</div>
-          <div class="wordbank">live · work · study · play · watch</div>
-          <div class="question"><b>1</b><label>I <input id="q1" aria-label="Answer 1" placeholder="your answer"> in the evenings.</label></div>
-          <div class="question"><b>2</b><label>My brother <input id="q2" aria-label="Answer 2" placeholder="your answer"> football on Saturdays.</label></div>
-          <div class="question"><b>3</b><label>We <input id="q3" aria-label="Answer 3" placeholder="your answer"> in a small apartment.</label></div>
-          <div class="question"><b>4</b><label>She <input id="q4" aria-label="Answer 4" placeholder="your answer"> English at university.</label></div>
-          <div class="question"><b>5</b><label>They <input id="q5" aria-label="Answer 5" placeholder="your answer"> TV after dinner.</label></div>
-          <button class="check-btn" id="checkBtn">✓ Check answers</button>
-          <div class="feedback" id="feedback" role="status"></div>
-        </div>
-      </section>
-    </div>
-  </main>
-</div>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101d35">
+<title>English Grammar in Use — Interactive</title>
+<style>
+:root{--navy:#101d35;--navy2:#192c49;--blue:#2860d8;--blue2:#e8efff;--ink:#17213a;--muted:#68758d;--line:#dce3ef;--paper:#fff;--bg:#edf1f7;--green:#24a85a;--yellow:#ffd45c;--purple:#eeeaff;--shadow:0 10px 28px #15294b18}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:225px 1fr}aside{background:linear-gradient(180deg,var(--navy),#0b172b);color:#fff;padding:22px 13px;display:flex;flex-direction:column;gap:23px}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 5px 12px}.mark{font-size:31px;color:var(--yellow)}.brand strong{font-size:16px;line-height:1.15;display:block}.brand small{color:#b8c7df;font-style:italic}
+nav{display:grid;gap:6px}.nav{border:0;background:transparent;color:#dbe5f4;text-align:left;padding:12px;border-radius:12px;font-weight:700}.nav.active,.nav:hover{background:linear-gradient(100deg,#3269df,#2452b7);color:#fff}.sidefoot{margin-top:auto}.stat{background:#172a47;border:1px solid #354967;border-radius:14px;padding:13px;color:#dce7f7}.stat b{display:block;color:#fff;font-size:20px;margin-top:4px}
+main{padding:22px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px;color:var(--muted);font-weight:700}.avatar{background:var(--blue);color:white;border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
+.grid{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:14px;align-items:start}.panel{background:#fff;border:1px solid #e0e6f0;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.unithead{padding:18px;background:linear-gradient(130deg,#dceaff,#f8fbff 65%,#d7eeee);display:flex;gap:15px;align-items:center}.book{width:67px;height:91px;background:linear-gradient(150deg,#105b99,#073b6d);color:white;border-radius:6px;display:grid;place-content:center;text-align:center;font-size:10px;font-weight:900;box-shadow:4px 5px 0 #b7c8dc}.unithead h1{font-size:23px;margin:5px 0}.pill{background:#dff5e7;color:#176b3a;border-radius:30px;padding:4px 10px;font-size:11px;font-weight:900}
+.left{padding:15px}.heading{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font-size:17px}.heading small{color:var(--muted)}.search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:11px;margin:2px 0 11px}
+.group-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#78849a;font-weight:900;margin:14px 0 6px}.unitlist{display:grid;gap:5px;max-height:62vh;overflow:auto;padding-right:3px}.unitbtn{border:1px solid transparent;background:#fff;text-align:left;border-radius:10px;padding:9px 10px;display:flex;gap:9px;align-items:center;color:var(--ink)}.unitbtn:hover{background:#f5f7fb}.unitbtn.active{background:var(--blue2);border-color:#b7caff;color:#1747b2}.num{font-size:11px;font-weight:900;background:#e9edf5;border-radius:8px;padding:6px;min-width:35px;text-align:center}.unitbtn.active .num{background:var(--blue);color:#fff}.utitle{font-size:12px;font-weight:750;line-height:1.3}.right{padding:19px}.lessonbar{display:flex;align-items:center;gap:10px;margin-bottom:15px}.back{border:0;background:none;font-size:23px;color:#52617a}.progress{height:8px;background:#e5eaf2;border-radius:20px;flex:1;overflow:hidden}.progress i{display:block;height:100%;background:var(--green);width:10%}.tag{font-size:12px;font-weight:850;background:#edf1ff;color:#244bb5;border-radius:30px;padding:7px 10px;white-space:nowrap}
+h2.lesson{display:flex;gap:11px;align-items:center;font-size:clamp(19px,2vw,26px);margin:0 0 15px}.letter{width:43px;height:42px;border-radius:12px;background:var(--blue);color:white;display:grid;place-items:center;flex:none}
+.notice{border:1px solid var(--line);border-radius:14px;padding:15px;line-height:1.5}.notice h3{margin:0 0 7px}.support{background:var(--purple);border-color:#e0d9ff;margin-top:12px}.support p{margin:0}.meta{font-size:12px;color:var(--muted);margin-top:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0 8px}.tab{flex:1;min-width:100px;border:0;border-radius:10px;padding:10px;background:#f0f2f7;color:#26344f;font-weight:750}.tab.active{background:#e4ebff;color:#1647b6;box-shadow:inset 0 -3px #315fdb}
+.info{background:#eaf2ff;border:1px solid #d7e5ff;border-radius:13px;padding:13px;line-height:1.5}.info ul{margin:7px 0 0;padding-left:20px}.exercisebox{margin-top:13px;border:1px solid var(--line);border-radius:14px;padding:14px}.exercisebox h3{margin:0 0 8px;font-size:16px}.exercise-row{padding:8px 0;border-bottom:1px solid #edf0f5}.exercise-row:last-child{border:0}.exercise-row small{color:var(--muted)}.btn{border:0;border-radius:11px;background:var(--blue);color:white;padding:10px 15px;font-weight:800;margin-top:10px}.empty{padding:20px;border:1px dashed #c9d3e3;border-radius:13px;color:var(--muted);line-height:1.55;background:#fbfcfe}.footer{font-size:11px;color:#7a8599;margin-top:12px}
+@media(max-width:950px){.app{grid-template-columns:68px 1fr}aside{padding:17px 7px}.brand{justify-content:center}.brandcopy,.nav span,.stat{display:none}.nav{text-align:center;font-size:0}.nav:after{content:"•";font-size:18px}.grid{grid-template-columns:1fr}.unitlist{max-height:320px}}
+@media(max-width:580px){main{padding:10px}.right{padding:13px}.unithead h1{font-size:20px}.tag{font-size:10px}.top{font-size:12px}}
+</style></head>
+<body><div class="app">
+<aside><div class="brand"><div class="mark">▱</div><div class="brandcopy"><strong>English<br>Grammar in Use</strong><small>Interactive</small></div></div>
+<nav><button class="nav">⌂ &nbsp; Home</button><button class="nav active">▣ &nbsp; Units</button><button class="nav">◎ &nbsp; Practice</button><button class="nav">♡ &nbsp; Review</button><button class="nav">▥ &nbsp; Progress</button><button class="nav">▤ &nbsp; Study guide</button></nav>
+<div class="sidefoot"><div class="stat">All units<b>145</b><small>Fifth edition · 2019</small></div></div></aside>
+<main><div class="top"><div>⌂ &nbsp;›&nbsp; Grammar library &nbsp;›&nbsp; <strong id="crumb">Unit 1</strong></div><div class="avatar">EN</div></div>
+<div class="grid"><section class="panel"><div class="unithead"><div class="book">ENGLISH<br>GRAMMAR<br>IN USE<br>5th ED.</div><div><span class="pill">145 UNITS</span><h1>Grammar library</h1><div style="color:#586780;font-size:12px;font-weight:700">Browse the complete book structure</div></div></div>
+<div class="left"><h2 class="heading">All units <small id="count">145 units</small></h2><input id="search" class="search" placeholder="Search unit or grammar topic…" aria-label="Search units"><div id="unitlist" class="unitlist"></div></div></section>
+<section class="panel right"><div class="lessonbar"><button class="back" id="prev" aria-label="Previous unit">‹</button><div class="progress"><i id="bar"></i></div><span class="tag" id="tag">Unit 1</span><button class="back" id="next" aria-label="Next unit">›</button></div>
+<h2 class="lesson"><span class="letter" id="unitNumber">1</span><span id="unitTitle">Present continuous (I am doing)</span></h2>
+<div class="notice"><h3>Unit overview</h3><p id="overview">This unit belongs to the Present and past section of the book.</p><div class="meta" id="reference"></div></div>
+<div class="notice support"><h3>🇧🇷 Apoio em português</h3><p id="supportText">Aqui ficará a explicação complementar em português, criada para esclarecer a regra gramatical sem substituir a explicação original em inglês do livro.</p></div>
+<h3 style="margin:15px 0 8px">Unit structure</h3><div id="sections" class="tabs"></div>
+<div class="info" id="sectionInfo"><strong>Section A</strong><p>Esta seção será desenvolvida a partir da página de explicação correspondente da unidade. A quantidade e a ordem das seções seguem a organização identificada no livro.</p></div>
+<div class="exercisebox"><h3>Exercises in this unit</h3><div id="exerciseInfo"></div><div class="meta">As atividades digitais serão autorais, mantendo os objetivos e formatos de prática da unidade impressa, sem reproduzir os enunciados protegidos.</div></div>
+<div class="footer">Reference: Raymond Murphy, English Grammar in Use, Fifth Edition (2019). This companion is an independent study aid and is not affiliated with Cambridge University Press.</div>
+</section></div></main></div>
 <script>
-const sections = [
- {letter:"A",title:"Study this example situation",en:"Sarah is a student. She usually studies in the evenings.",focus:"She studies in the evenings.",explain:"We use the present simple for things that happen regularly, especially habits and routines.",pt:"Nesta seção, o autor apresenta a ideia principal do Present Simple: usamos esse tempo verbal para ações que acontecem regularmente, como hábitos, rotinas ou situações que se repetem.",key:["Present simple = habits, routines and general facts.","Structure: subject + base verb (I work / you work) or subject + verb-s (he works).","Use do/does to form questions and negatives."]},
- {letter:"B",title:"General use",en:"Nurses look after patients in hospitals. The Earth goes round the Sun.",focus:"The café opens at 7:30.",explain:"The present simple describes things that are generally true or happen repeatedly.",pt:"Usamos o Present Simple para falar de verdades gerais, fatos, características e acontecimentos habituais. Não é necessário que a ação esteja acontecendo exatamente agora.",key:["Use it for general truths and facts.","Use it for repeated or regular actions.","With he, she and it, the verb usually takes -s or -es."]},
- {letter:"C",title:"Questions and negative sentences",en:"Where do you come from? What does this word mean?",focus:"She doesn't work on Sundays.",explain:"Use do or does to make present simple questions and negative sentences.",pt:"Para perguntas e negativas, usamos do com I/you/we/they e does com he/she/it. Quando usamos does ou doesn't, o verbo principal volta à forma base, sem -s.",key:["Do + I/you/we/they + base verb?","Does + he/she/it + base verb?","Don't and doesn't introduce negative sentences."]},
- {letter:"D",title:"How often",en:"I get up at eight every morning. How often do you exercise?",focus:"She usually goes away twice a year.",explain:"The present simple is commonly used with expressions of frequency.",pt:"Esta seção trata da frequência com que fazemos algo. Expressões como always, usually, often, sometimes e never aparecem frequentemente com o Present Simple.",key:["Frequency adverbs usually come before the main verb.","With the verb be, the adverb usually comes after it.","How often asks about frequency."]},
- {letter:"E",title:"I promise / I apologise etc.",en:"I promise I won't be late. I suggest that you take a break.",focus:"I apologise for the delay.",explain:"Sometimes we perform an action simply by saying something.",pt:"Alguns verbos são usados no Present Simple quando a própria fala realiza a ação: prometer, sugerir, pedir desculpas, concordar ou recusar. Por isso, dizemos I promise, I suggest e I apologise.",key:["I promise ...","I suggest ...","I apologise ... / I agree ... / I refuse ..."]}
-];
-let current=0;
-const sectionList=document.getElementById("sectionList");
-function renderSections(){
- sectionList.innerHTML="";
- sections.forEach((s,i)=>{
-  const b=document.createElement("button");b.className="section-btn"+(i===current?" active":"");
-  b.innerHTML=`<span class="letter">${s.letter}</span><span>${s.title}</span><span class="chev">›</span>`;
-  b.addEventListener("click",()=>selectSection(i));sectionList.appendChild(b);
+const units = [{"n": 1, "title": "Present continuous (I am doing)", "group": "Present and past", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 2, "title": "Present simple (I do)", "group": "Present and past", "sections": ["A", "B", "C", "D", "E"], "exercises": 5}, {"n": 3, "title": "Present continuous and present simple 1 (I am doing and I do)", "group": "Present and past", "sections": ["A", "B"], "exercises": 4}, {"n": 4, "title": "Present continuous and present simple 2 (I am doing and I do)", "group": "Present and past", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 5, "title": "Past simple (I did)", "group": "Present and past", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 6, "title": "Past continuous (I was doing)", "group": "Present and past", "sections": ["A", "B", "C", "D", "E"], "exercises": 4}, {"n": 7, "title": "Present perfect 1 (I have done)", "group": "Present perfect and past", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 8, "title": "Present perfect 2 (I have done)", "group": "Present perfect and past", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 9, "title": "Present perfect continuous (I have been doing)", "group": "Present perfect and past", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 10, "title": "Present perfect continuous and simple (I have been doing and I have done)", "group": "Present perfect and past", "sections": ["A", "B", "C", "D"], "exercises": 3}, {"n": 11, "title": "how long have you (been) … ?", "group": "Present perfect and past", "sections": ["A", "B", "C", "D"], "exercises": 3}, {"n": 12, "title": "for and since when … ? and how long … ?", "group": "Present perfect and past", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 13, "title": "Present perfect and past 1 (I have done and I did)", "group": "Present perfect and past", "sections": ["A", "B", "C"], "exercises": 3}, {"n": 14, "title": "Present perfect and past 2 (I have done and I did)", "group": "Present perfect and past", "sections": ["A", "B"], "exercises": 4}, {"n": 15, "title": "Past perfect (I had done)", "group": "Present perfect and past", "sections": ["A", "B", "C"], "exercises": 3}, {"n": 16, "title": "Past perfect continuous (I had been doing)", "group": "Present perfect and past", "sections": ["A", "B", "C", "D"], "exercises": 3}, {"n": 17, "title": "have and have got", "group": "Present perfect and past", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 18, "title": "used to (do)", "group": "Present perfect and past", "sections": ["A", "B", "C", "D", "E", "F"], "exercises": 4}, {"n": 19, "title": "Present tenses (I am doing / I do) for the future", "group": "Future", "sections": ["A", "B"], "exercises": 4}, {"n": 20, "title": "I’m going to (do)", "group": "Future", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 21, "title": "will and shall 1", "group": "Future", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 22, "title": "will and shall 2", "group": "Future", "sections": ["A", "B", "C", "D"], "exercises": 5}, {"n": 23, "title": "I will and I’m going to", "group": "Future", "sections": ["A", "B"], "exercises": 3}, {"n": 24, "title": "will be doing and will have done", "group": "Future", "sections": ["A", "B", "C", "D"], "exercises": 3}, {"n": 25, "title": "when I do and when I’ve done if and when", "group": "Future", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 26, "title": "can, could and (be) able to", "group": "Modals", "sections": ["A", "B", "C", "D"], "exercises": 5}, {"n": 27, "title": "could (do) and could have (done)", "group": "Modals", "sections": ["A", "B", "C", "D", "E"], "exercises": 4}, {"n": 28, "title": "must and can’t", "group": "Modals", "sections": ["A", "B"], "exercises": 3}, {"n": 29, "title": "may and might 1", "group": "Modals", "sections": ["A", "B", "C"], "exercises": 3}, {"n": 30, "title": "may and might 2", "group": "Modals", "sections": ["A", "B", "C", "D"], "exercises": 5}, {"n": 31, "title": "have to and must", "group": "Modals", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 32, "title": "must mustn’t needn’t", "group": "Modals", "sections": ["A", "B", "C", "D"], "exercises": 5}, {"n": 33, "title": "should 1", "group": "Modals", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 34, "title": "should 2", "group": "Modals", "sections": ["A", "B", "C", "D", "E", "F"], "exercises": 5}, {"n": 35, "title": "I’d better … it’s time …", "group": "Modals", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 36, "title": "would", "group": "Modals", "sections": ["A", "B", "C"], "exercises": 6}, {"n": 37, "title": "can/could/would you … ? etc. (Requests, offers, permission and invitations)", "group": "Modals", "sections": ["A", "B", "C", "D"], "exercises": 3}, {"n": 38, "title": "if I do … and if I did …", "group": "If and wish", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 39, "title": "if I knew … I wish I knew …", "group": "If and wish", "sections": ["A", "B", "C", "D", "E"], "exercises": 4}, {"n": 40, "title": "if I had known … I wish I had known …", "group": "If and wish", "sections": ["A", "B", "C", "D"], "exercises": 3}, {"n": 41, "title": "wish", "group": "If and wish", "sections": ["A", "B", "C", "D", "E"], "exercises": 4}, {"n": 42, "title": "Passive 1 (is done / was done)", "group": "Passive", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 43, "title": "Passive 2 (be done / been done / being done)", "group": "Passive", "sections": ["A", "B", "C", "D"], "exercises": 3}, {"n": 44, "title": "Passive 3", "group": "Passive", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 45, "title": "it is said that … he is said to … he is supposed to …", "group": "Passive", "sections": ["A", "B"], "exercises": 4}, {"n": 46, "title": "have something done", "group": "Passive", "sections": ["A", "B", "C", "D"], "exercises": 5}, {"n": 47, "title": "Reported speech 1 (he said that …)", "group": "Reported speech", "sections": ["A", "B", "C"], "exercises": 2}, {"n": 48, "title": "Reported speech 2", "group": "Reported speech", "sections": ["A", "B", "C", "D"], "exercises": 3}, {"n": 49, "title": "Questions 1", "group": "Questions and auxiliary verbs", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 50, "title": "Questions 2 (do you know where … ? / he asked me where …)", "group": "Questions and auxiliary verbs", "sections": ["A", "B"], "exercises": 3}, {"n": 51, "title": "Auxiliary verbs (have/do/can etc.) I think so / I hope so etc.", "group": "Questions and auxiliary verbs", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 52, "title": "Question tags (do you? isn’t it? etc.)", "group": "Questions and auxiliary verbs", "sections": ["A", "B", "C", "D"], "exercises": 3}, {"n": 53, "title": "Verb + -ing (enjoy doing / stop doing etc.)", "group": "-ing and to …", "sections": ["A", "B", "C", "D", "E"], "exercises": 4}, {"n": 54, "title": "Verb + to … (decide to … / forget to … etc.)", "group": "-ing and to …", "sections": ["A", "B", "C", "D"], "exercises": 5}, {"n": 55, "title": "Verb (+ object) + to … (I want you to …)", "group": "-ing and to …", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 56, "title": "Verb + -ing or to … 1 (remember, regret etc.)", "group": "-ing and to …", "sections": ["A", "B", "C"], "exercises": 3}, {"n": 57, "title": "Verb + -ing or to … 2 (try, need, help)", "group": "-ing and to …", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 58, "title": "Verb + -ing or to … 3 (like / would like etc.)", "group": "-ing and to …", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 59, "title": "prefer and would rather", "group": "-ing and to …", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 60, "title": "Preposition (in/for/about etc.) + -ing", "group": "-ing and to …", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 61, "title": "be/get used to … (I’m used to …)", "group": "-ing and to …", "sections": ["A", "B", "C", "D"], "exercises": 5}, {"n": 62, "title": "Verb + preposition + -ing (succeed in -ing / insist on -ing etc.)", "group": "-ing and to …", "sections": ["A", "B"], "exercises": 3}, {"n": 63, "title": "there’s no point in -ing, it’s worth -ing etc.", "group": "-ing and to …", "sections": ["A", "B", "C", "D", "E"], "exercises": 5}, {"n": 64, "title": "to … , for … and so that …", "group": "-ing and to …", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 65, "title": "Adjective + to …", "group": "-ing and to …", "sections": ["A", "B", "C", "D", "E"], "exercises": 5}, {"n": 66, "title": "to … (afraid to do) and preposition + -ing (afraid of -ing)", "group": "-ing and to …", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 67, "title": "see somebody do and see somebody doing", "group": "-ing and to …", "sections": ["A", "B", "C"], "exercises": 3}, {"n": 68, "title": "-ing clauses (He hurt his knee playing football.)", "group": "-ing and to …", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 69, "title": "Countable and uncountable 1", "group": "Articles and nouns", "sections": ["A", "B", "C"], "exercises": 3}, {"n": 70, "title": "Countable and uncountable 2", "group": "Articles and nouns", "sections": ["A", "B"], "exercises": 4}, {"n": 71, "title": "Countable nouns with a/an and some", "group": "Articles and nouns", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 72, "title": "a/an and the", "group": "Articles and nouns", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 73, "title": "the 1", "group": "Articles and nouns", "sections": ["A", "B", "C", "D", "E", "F"], "exercises": 4}, {"n": 74, "title": "the 2 (school / the school etc.)", "group": "Articles and nouns", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 75, "title": "the 3 (children / the children)", "group": "Articles and nouns", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 76, "title": "the 4 (the giraffe / the telephone / the old etc.)", "group": "Articles and nouns", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 77, "title": "Names with and without the 1", "group": "Articles and nouns", "sections": ["A", "B", "C", "D", "E"], "exercises": 3}, {"n": 78, "title": "Names with and without the 2", "group": "Articles and nouns", "sections": ["A", "B", "C", "D", "E"], "exercises": 3}, {"n": 79, "title": "Singular and plural", "group": "Articles and nouns", "sections": ["A", "B", "C", "D", "E"], "exercises": 5}, {"n": 80, "title": "Noun + noun (a bus driver / a headache)", "group": "Articles and nouns", "sections": ["A", "B", "C", "D", "E"], "exercises": 4}, {"n": 81, "title": "-’s (your sister’s name) and of … (the name of the book)", "group": "Articles and nouns", "sections": ["A", "B", "C", "D", "E"], "exercises": 4}, {"n": 82, "title": "myself/yourself/themselves etc.", "group": "Pronouns and determiners", "sections": ["A", "B", "C", "D"], "exercises": 5}, {"n": 83, "title": "a friend of mine my own house on my own / by myself", "group": "Pronouns and determiners", "sections": ["A", "B", "C", "D"], "exercises": 6}, {"n": 84, "title": "there … and it …", "group": "Pronouns and determiners", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 85, "title": "some and any", "group": "Pronouns and determiners", "sections": ["A", "B", "C", "D", "E"], "exercises": 3}, {"n": 86, "title": "no/none/any nothing/nobody etc.", "group": "Pronouns and determiners", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 87, "title": "much, many, little, few, a lot, plenty", "group": "Pronouns and determiners", "sections": ["A", "B", "C", "D", "E"], "exercises": 5}, {"n": 88, "title": "all / all of most / most of no / none of etc.", "group": "Pronouns and determiners", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 89, "title": "both / both of neither / neither of either / either of", "group": "Pronouns and determiners", "sections": ["A", "B", "C", "D"], "exercises": 5}, {"n": 90, "title": "all every whole", "group": "Pronouns and determiners", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 91, "title": "each and every", "group": "Pronouns and determiners", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 92, "title": "Relative clauses 1: clauses with who/that/which", "group": "Relative clauses", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 93, "title": "Relative clauses 2: clauses with and without who/that/which", "group": "Relative clauses", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 94, "title": "Relative clauses 3: whose/whom/where", "group": "Relative clauses", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 95, "title": "Relative clauses 4: extra information clauses (1)", "group": "Relative clauses", "sections": ["A", "B", "C"], "exercises": 3}, {"n": 96, "title": "Relative clauses 5: extra information clauses (2)", "group": "Relative clauses", "sections": ["A", "B", "C"], "exercises": 3}, {"n": 97, "title": "-ing and -ed clauses (the woman talking to Tom, the boy injured in the accident)", "group": "Relative clauses", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 98, "title": "Adjectives ending in -ing and -ed (boring/bored etc.)", "group": "Adjectives and adverbs", "sections": ["A", "B"], "exercises": 3}, {"n": 99, "title": "Adjectives: a nice new house, you look tired", "group": "Adjectives and adverbs", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 100, "title": "Adjectives and adverbs 1 (quick/quickly)", "group": "Adjectives and adverbs", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 101, "title": "Adjectives and adverbs 2 (well, fast, late, hard/hardly)", "group": "Adjectives and adverbs", "sections": ["A", "B", "C", "D"], "exercises": 5}, {"n": 102, "title": "so and such", "group": "Adjectives and adverbs", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 103, "title": "enough and too", "group": "Adjectives and adverbs", "sections": ["A", "B", "C", "D"], "exercises": 3}, {"n": 104, "title": "quite, pretty, rather and fairly", "group": "Adjectives and adverbs", "sections": ["A", "B", "C", "D"], "exercises": 5}, {"n": 105, "title": "Comparative 1 (cheaper, more expensive etc.)", "group": "Adjectives and adverbs", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 106, "title": "Comparative 2 (much better / any better etc.)", "group": "Adjectives and adverbs", "sections": ["A", "B", "C", "D", "E"], "exercises": 5}, {"n": 107, "title": "Comparative 3 (as … as / than)", "group": "Adjectives and adverbs", "sections": ["A", "B", "C", "D"], "exercises": 5}, {"n": 108, "title": "Superlative (the longest, the most enjoyable etc.)", "group": "Adjectives and adverbs", "sections": ["A", "B", "C", "D", "E"], "exercises": 4}, {"n": 109, "title": "Word order 1: verb + object; place and time", "group": "Adjectives and adverbs", "sections": ["A", "B", "C"], "exercises": 3}, {"n": 110, "title": "Word order 2: adverbs with the verb", "group": "Adjectives and adverbs", "sections": ["A", "B", "C", "D", "E"], "exercises": 3}, {"n": 111, "title": "still any more yet already", "group": "Adjectives and adverbs", "sections": ["A", "B", "C", "D"], "exercises": 3}, {"n": 112, "title": "even", "group": "Adjectives and adverbs", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 113, "title": "although though even though in spite of despite", "group": "Conjunctions and prepositions", "sections": ["A", "B", "C", "D", "E"], "exercises": 4}, {"n": 114, "title": "in case", "group": "Conjunctions and prepositions", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 115, "title": "unless as long as provided", "group": "Conjunctions and prepositions", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 116, "title": "as (as I walked … / as I was … etc.)", "group": "Conjunctions and prepositions", "sections": ["A", "B"], "exercises": 5}, {"n": 117, "title": "like and as", "group": "Conjunctions and prepositions", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 118, "title": "like as if", "group": "Conjunctions and prepositions", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 119, "title": "during for while", "group": "Conjunctions and prepositions", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 120, "title": "by and until by the time …", "group": "Conjunctions and prepositions", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 121, "title": "at/on/in (time)", "group": "Prepositions", "sections": ["A", "B", "C", "D", "E"], "exercises": 3}, {"n": 122, "title": "on time and in time at the end and in the end", "group": "Prepositions", "sections": ["A", "B"], "exercises": 5}, {"n": 123, "title": "in/at/on (position) 1", "group": "Prepositions", "sections": ["A", "B", "C"], "exercises": 3}, {"n": 124, "title": "in/at/on (position) 2", "group": "Prepositions", "sections": ["A", "B", "C", "D", "E"], "exercises": 3}, {"n": 125, "title": "in/at/on (position) 3", "group": "Prepositions", "sections": ["A", "B", "C", "D", "E"], "exercises": 3}, {"n": 126, "title": "to, at, in and into", "group": "Prepositions", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 127, "title": "in/on/at (other uses)", "group": "Prepositions", "sections": ["A", "B", "C", "D"], "exercises": 3}, {"n": 128, "title": "by", "group": "Prepositions", "sections": ["A", "B", "C", "D", "E"], "exercises": 5}, {"n": 129, "title": "Noun + preposition (reason for, cause of etc.)", "group": "Prepositions", "sections": ["A", "B", "C", "D", "E"], "exercises": 3}, {"n": 130, "title": "Adjective + preposition 1", "group": "Prepositions", "sections": ["A", "B", "C", "D"], "exercises": 3}, {"n": 131, "title": "Adjective + preposition 2", "group": "Prepositions", "sections": ["A", "B"], "exercises": 5}, {"n": 132, "title": "Verb + preposition 1", "group": "Prepositions", "sections": ["A", "B", "C", "D"], "exercises": 3}, {"n": 133, "title": "Verb + preposition 2", "group": "Prepositions", "sections": ["A", "B", "C", "D"], "exercises": 5}, {"n": 134, "title": "Verb + preposition 3", "group": "Prepositions", "sections": ["A", "B", "C", "D", "E"], "exercises": 4}, {"n": 135, "title": "Verb + preposition 4", "group": "Prepositions", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 136, "title": "Verb + preposition 5", "group": "Prepositions", "sections": ["A", "B", "C", "D", "E"], "exercises": 4}, {"n": 137, "title": "Phrasal verbs 1 Introduction", "group": "Phrasal verbs", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 138, "title": "Phrasal verbs 2 in/out", "group": "Phrasal verbs", "sections": ["A", "B", "C"], "exercises": 5}, {"n": 139, "title": "Phrasal verbs 3 out", "group": "Phrasal verbs", "sections": ["A", "B", "C"], "exercises": 4}, {"n": 140, "title": "Phrasal verbs 4 on/off (1)", "group": "Phrasal verbs", "sections": ["A", "B", "C", "D"], "exercises": 3}, {"n": 141, "title": "Phrasal verbs 5 on/off (2)", "group": "Phrasal verbs", "sections": ["A", "B", "C"], "exercises": 3}, {"n": 142, "title": "Phrasal verbs 6 up/down", "group": "Phrasal verbs", "sections": ["A", "B", "C", "D"], "exercises": 3}, {"n": 143, "title": "Phrasal verbs 7 up (1)", "group": "Phrasal verbs", "sections": ["A", "B", "C", "D", "E"], "exercises": 3}, {"n": 144, "title": "Phrasal verbs 8 up (2)", "group": "Phrasal verbs", "sections": ["A", "B", "C", "D"], "exercises": 4}, {"n": 145, "title": "Phrasal verbs 9 away/back", "group": "Phrasal verbs", "sections": ["A", "B", "C"], "exercises": 4}];
+let selected=1, selectedSection="A";
+const $=id=>document.getElementById(id);
+function renderList(){
+ const q=$("search").value.toLowerCase();let out="",last="";
+ units.forEach(u=>{
+  if(!(u.title.toLowerCase().includes(q)||String(u.n).includes(q)||u.group.toLowerCase().includes(q)))return;
+  if(u.group!==last){out+=`<div class="group-label">${u.group}</div>`;last=u.group}
+  out+=`<button class="unitbtn ${u.n===selected?"active":""}" data-n="${u.n}"><span class="num">${String(u.n).padStart(2,"0")}</span><span class="utitle">${u.title}</span></button>`;
  });
+ $("unitlist").innerHTML=out||'<div class="empty">No units found.</div>';
+ document.querySelectorAll(".unitbtn").forEach(b=>b.addEventListener("click",()=>selectUnit(Number(b.dataset.n))));
 }
-function selectSection(i){
- current=i;const s=sections[i];
- document.getElementById("letter").textContent=s.letter;
- document.getElementById("sectionTitle").textContent=s.title;
- document.getElementById("stepLabel").textContent=`${s.letter} (${i+1}/5)`;
- document.getElementById("bar").style.width=((i+1)*20)+"%";
- document.getElementById("englishText").textContent=s.en;
- document.getElementById("focusText").textContent=s.focus;
- document.getElementById("englishExplanation").textContent=s.explain;
- document.getElementById("portugueseText").textContent=s.pt;
- document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab==="key"));
- showTab("key");renderSections();
+function selectUnit(n){
+ selected=n;const u=units[n-1];selectedSection=u.sections[0]||"A";
+ $("crumb").textContent=`Unit ${n}`;$("tag").textContent=`Unit ${n} · ${u.group}`;
+ $("unitNumber").textContent=n;$("unitTitle").textContent=u.title;
+ $("overview").textContent=`Unit ${n} is part of “${u.group}”. The unit has ${u.sections.length} explanation sections (${u.sections.join(", ")}) and ${u.exercises||"a set of"} exercise activities identified in the book.`;
+ $("reference").textContent=`Book structure: Unit ${n} · ${u.group} · ${u.sections.length} explanation sections`;
+ $("supportText").textContent="Use this Portuguese support as a companion to the English explanation. The complete lesson notes for this unit will be added after checking its specific grammar points, examples and exceptions.";
+ $("bar").style.width=(n/145*100)+"%";
+ $("sections").innerHTML=u.sections.map(s=>`<button class="tab ${s===selectedSection?"active":""}" data-s="${s}">Section ${s}</button>`).join("");
+ document.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>{selectedSection=b.dataset.s;renderSection(u)}));
+ renderSection(u);renderList();
+ $("exerciseInfo").innerHTML=u.exercises?`<p><strong>${u.exercises} exercise groups</strong> are listed for this unit.</p>`:`<p>Exercise groups are being mapped for this unit.</p>`;
 }
-function showTab(tab){
- const s=sections[current];let title="",items=[];
- if(tab==="key"){title="Key points";items=s.key}
- if(tab==="examples"){title="Additional examples";items=["I usually have breakfast at home.","My sister works in a hospital.","They don't watch television every day."]}
- if(tab==="notes"){title="Portuguese support notes";items=["Observe the subject before choosing the verb form.","In the third person singular, check the spelling of the verb.","In questions and negatives, remember that does carries the third-person marking."]}
- if(tab==="mistakes"){title="Common mistakes";items=["Incorrect: She work every day. → Correct: She works every day.","Incorrect: Does she works here? → Correct: Does she work here.","Incorrect: He don't like coffee. → Correct: He doesn't like coffee."]}
- document.getElementById("tabContent").innerHTML=`<strong>${title}</strong><ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+function renderSection(u){
+ $("sections").querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.s===selectedSection));
+ $("sectionInfo").innerHTML=`<strong>Section ${selectedSection}</strong><p>Section ${selectedSection} is part of Unit ${u.n}. Its exact explanation, examples and grammar focus must be authored from this unit's own material; it will not be replaced with a generic lesson.</p><p><strong>Portuguese support:</strong> a complementary explanation will clarify the rule, usage and common difficulties for Portuguese-speaking learners.</p>`;
 }
-document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));t.classList.add("active");showTab(t.dataset.tab)}));
-document.querySelector(".back").addEventListener("click",()=>selectSection((current+4)%5));
-document.querySelectorAll(".exercise-btn").forEach(b=>b.addEventListener("click",()=>{document.getElementById("exerciseCard").scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("exerciseCard").style.outline="3px solid #a9c0ff";setTimeout(()=>document.getElementById("exerciseCard").style.outline="",1200)}));
-document.getElementById("checkBtn").addEventListener("click",()=>{
- const answers=["study","plays","live","studies","watch"];
- let score=0;
- answers.forEach((a,i)=>{const input=document.getElementById("q"+(i+1));const ok=input.value.trim().toLowerCase()===a;input.style.borderColor=ok?"#24a85a":"#d65b5b";if(ok)score++});
- const f=document.getElementById("feedback");f.className="feedback show "+(score===5?"good":"bad");
- f.textContent=score===5?"Excellent! 5/5 correct. You have completed this practice activity.":`You got ${score}/5 correct. Review the verb form: remember the -s ending with he, she and it.`;
- document.getElementById("progressText").textContent=Math.round(score/5*20)+"%";
-});
-renderSections();selectSection(0);
-</script>
-</body>
-</html>
+$("search").addEventListener("input",renderList);
+$("prev").addEventListener("click",()=>selectUnit(Math.max(1,selected-1)));
+$("next").addEventListener("click",()=>selectUnit(Math.min(145,selected+1)));
+renderList();selectUnit(1);
+</script></body></html>
